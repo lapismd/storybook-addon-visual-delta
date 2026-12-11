@@ -59,6 +59,7 @@ export default defineConfig(tableRequirements(), {
     },
     markdownlint: false,
     specFirst: {
+      dependencyUpdates: true,
       mode: "any",
       canonicalPattern: "^spec/src/(?!SUMMARY\\.md$).+\\.md$",
       ignore: [
@@ -112,6 +113,7 @@ export default defineConfig(tableRequirements(), {
           "--test",
           "./scripts/architecture.spec.mjs",
           "./scripts/dependency-automation/canonical-intake.spec.mjs",
+          "./scripts/dependency-automation/dependency-contract.spec.mjs",
           "./scripts/check-changesets-reader.spec.mjs",
           "./scripts/check-markdown-lint.spec.mjs",
           "./scripts/capture-example-baselines.spec.mjs",

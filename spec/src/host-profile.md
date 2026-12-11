@@ -140,22 +140,7 @@ MUST NOT create version/publish intent or change baseline/audit authority.
 
 <!-- dependency-intake:validator-development:start -->
 
-```json
-{
-  "schemaVersion": 1,
-  "kind": "development-dependency-intake",
-  "dependency": "@lapismd/spec-validator",
-  "version": "0.2.1",
-  "peer": null,
-  "integrity": "sha512-aHLByppZkay1axSm8KvCwOJz0si8aDyZBXDGWW+d2VQw+66f1KLimw2rEMjYIpLdoSG9+yN5Kd1MKlAJw7xUVw==",
-  "importers": {
-    ".": {
-      "specifier": "0.2.1",
-      "version": "0.2.1"
-    }
-  },
-  "policySha256": "5a4682eb816c8a45d7da0f52000e1ccb8141bcae159ab97a0a4b2df2867fa442"
-}
-```
+Dependency versions and integrity are verified from manifests and lockfiles.
+Routine version updates do not require changes to this specification contract.
 
 <!-- dependency-intake:validator-development:end -->

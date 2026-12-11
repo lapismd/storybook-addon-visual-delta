@@ -41,3 +41,5 @@
 - [Dependency automation](dependency-automation.md)
 - [Specification governance](spec-governance.md)
 - [Verification](verification.md)
+
+- [Dependency contract policy](history/2026-12-11-dependency-contract-policy.md)
