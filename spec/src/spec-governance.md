@@ -1,5 +1,11 @@
 # Visual Delta specification governance
 
+Existing dependency version updates and lockfile refreshes MAY omit canonical
+edits for every author on PRs and main. Complete before/after content determines
+the exemption; implementation, scripts, identities and dependency scope changes
+retain mapped requirements. Functional, audit, packaging and release gates remain
+required. Manifests and lockfiles own current versions.
+
 <!-- dependency-automation-policy -->
 
 Dependency update PRs from the trusted LapisMD App, Dependabot or Renovate MAY skip specification checks using the PR author rather than the rerun actor. Functional checks remain required. The shared `lapismd/dependency-automation` coordinator proposes published first-party npm updates with Changeset release intent where required; it does not merge, publish, sign or deploy. This CI policy changes no runtime or public contract in this chapter.
@@ -429,8 +435,8 @@ ready marker before reading measured geometry; they retain their numeric bounds.
 
 ## Version pull request authority
 
-| ID         | Requirement                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ID         | Requirement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | VD-GOV-018 | The version job MUST mint a disposable existing-App token only on canonical main pushes, scoped to this repository and contents/pull-request writes, and pass it as the sole Changesets credential. Its workflow token MUST be read-only, checkout MUST disable persisted credentials, and versioning MUST preserve the existing recipe and GitHub API commits without creating GitHub releases. A pinned shared guard MUST validate the qualified Node/Changesets source inputs and actual release plan before minting; changed inputs MUST fail closed and empty maintenance notes alone MUST mint no token. |
 
 The source-owned version qualification retains Node 24.15.0, pnpm 10.32.1,
@@ -444,11 +450,11 @@ audit, signing, publication or baseline approval gates.
 
 ## Shared dependency adoption
 
-| ID | Requirement |
-| --- | --- |
+| ID         | Requirement                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | VD-GOV-019 | Compatible specification-validator development intake MUST preserve public dependencies, peers, exports, package version and release intent; independent offline checks MUST verify exact managed facts and reject changed policy, unrelated catalog/source changes or unsupported updates. Only a forward0.2 patch may change the selected registry coordinate and mechanical closure. |
-| VD-GOV-020 | Completion callbacks MUST use the exact reviewed coordinator source/policy and only existing CI, PR-specification, Pages and version workflow identities. Successful current source evidence MUST be verified before App minting; candidate code/artifacts/caches, inherited secrets and callback self-triggers MUST remain excluded. |
-| VD-GOV-021 | Specification discovery MUST use the owned system QMD collection when available, retain doctor/search diagnostics and avoid model downloads in CI. |
+| VD-GOV-020 | Completion callbacks MUST use the exact reviewed coordinator source/policy and only existing CI, PR-specification, Pages and version workflow identities. Successful current source evidence MUST be verified before App minting; candidate code/artifacts/caches, inherited secrets and callback self-triggers MUST remain excluded.                                                   |
+| VD-GOV-021 | Specification discovery MUST use the owned system QMD collection when available, retain doctor/search diagnostics and avoid model downloads in CI.                                                                                                                                                                                                                                      |
 
 The first adoption pins the already-resolved Node-only validator0.2.1. It adds
 no runtime release intent or audit authority. Current full audit reports one
