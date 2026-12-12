@@ -374,6 +374,10 @@ exact resolved version. Dependabot groups both runtimes and their type packages
 so a compatible-looking lockfile update cannot leave an unusable rendering pair.
 The ordinary package and browser acceptance lanes remain required.
 
+Development documentation sanitization MUST resolve DOMPurify at least 3.5.0
+under Mermaid; matcher 11 resolutions MUST be at least 11.0.10. These published
+patches retain the ordinary full/production audit and browser gates.
+
 Development-only transitive glob, minimatch, KaTeX, js-yaml and smol-toml
 resolutions use patched
 registry versions through version-qualified root overrides while their parent
