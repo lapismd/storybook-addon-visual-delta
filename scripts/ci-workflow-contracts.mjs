@@ -2,16 +2,16 @@ export const EXPECTED_CONSUMER_WORKFLOWS = {
   ".github/workflows/visual-delta-ci.yml": {
     triggerSnippet:
       "on:\n  push:\n    branches:\n      - main\n      - master\n  pull_request:",
-    jobs: 4,
-    mutableImageJobs: 1,
+    jobs: 5,
+    mutableImageJobs: 2,
     immutableImageJobs: 3,
-    frozenInstalls: 4,
+    frozenInstalls: 5,
     packagesRead: 1,
-    x64Runners: 1,
+    x64Runners: 2,
     arm64Runners: 3,
     canaryJobs: 0,
     pendingProfileLocks: 0,
-    trustedCheckoutJobs: ["package", "manager"],
+    trustedCheckoutJobs: ["preflight", "package", "manager"],
     allowedPermissions: new Set(["contents", "packages"]),
   },
   ".github/workflows/visual-delta-spec-first.yml": {

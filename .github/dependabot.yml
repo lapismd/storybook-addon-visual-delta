@@ -25,6 +25,16 @@ updates:
           - "storybook"
           - "@storybook/*"
     ignore:
+      # Source-owned qualification couples these tools to image/browser bytes
+      # and .github/versioning-runtime.json. Security alerts remain enabled.
+      - dependency-name: "playwright"
+      - dependency-name: "@playwright/test"
+      - dependency-name: "@changesets/cli"
+      # Storybook 11 requires a deliberate manager API migration.
+      - dependency-name: "storybook"
+        update-types: [version-update:semver-major]
+      - dependency-name: "@storybook/*"
+        update-types: [version-update:semver-major]
       - dependency-name: "@lapismd/*"
         update-types:
           - version-update:semver-major

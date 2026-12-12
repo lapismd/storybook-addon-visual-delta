@@ -28,7 +28,43 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  preflight:
+    name: Dependency and tooling preflight
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/lapismd/storybook-addon-visual-delta-ci:latest
+      env:
+        HOME: /root
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact revision and history
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Trust source history for read-only intake checks
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Guard source-owned version inputs
+        uses: lapismd/lapis-ci/actions/guard-version-runtime@dc81ff65ba812bf005fb2a806eb3308bb8b5f71f
+        with:
+          qualification-file: .github/versioning-runtime.json
+
+      - name: Verify independent dependency facts
+        run: pnpm check:dependency-intake
+
+      - name: Verify qualified browser and image alignment
+        run: pnpm ci:image:check
+      - name: Enforce public package release intent
+        if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+        run: >-
+          pnpm release:intent --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}"
+
   package:
+    needs: [preflight]
     name: Package typecheck and unit tests
     runs-on: ubuntu-latest
     container:
@@ -51,14 +87,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Guard source-owned version inputs
-        uses: lapismd/lapis-ci/actions/guard-version-runtime@dc81ff65ba812bf005fb2a806eb3308bb8b5f71f
-        with:
-          qualification-file: .github/versioning-runtime.json
-
-      - name: Verify independent dependency facts
-        run: pnpm check:dependency-intake
-
       - name: Build node exports
         run: pnpm build:node
 
@@ -69,6 +97,7 @@ jobs:
         run: pnpm test
 
   panel:
+    needs: [preflight, package]
     name: Panel browser acceptance
     runs-on: ubuntu-24.04-arm
     container:
@@ -90,6 +119,7 @@ jobs:
         run: pnpm test:panel
 
   browser-matrix:
+    needs: [preflight, package]
     name: Chromium, Firefox, and WebKit acceptance
     runs-on: ubuntu-24.04-arm
     container:
@@ -113,6 +143,7 @@ jobs:
         run: pnpm test:browsers
 
   manager:
+    needs: [preflight, package]
     name: Manager browser acceptance
     runs-on: ubuntu-24.04-arm
     container:
