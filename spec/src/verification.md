@@ -1,5 +1,9 @@
 # Visual Delta verification
 
+The exact SDK release-age exception retains third-party quarantine and ordinary
+package gates. Its real pnpm positive and negative probes are recorded in
+[dependency updater resolution evidence](../records/2026-12-12-sdk-release-age.md).
+
 VD-GOV-019/020 bounded empty maintenance-note acceptance and failed attempts are
 recorded in the [source regression receipt](../records/2026-11-17-empty-maintenance-note.md).
 The same filesystem regression runs without a Jujutsu binary in the existing
