@@ -1,0 +1,28 @@
+export const MAINTENANCE_WORKFLOWS = {
+  ".github/workflows/dependency-maintenance-note.yml": {
+    jobs: 1,
+    mutableImageJobs: 1,
+    immutableImageJobs: 0,
+    frozenInstalls: 1,
+    packagesRead: 1,
+    x64Runners: 1,
+    arm64Runners: 0,
+    canaryJobs: 0,
+    pendingProfileLocks: 0,
+    trustedCheckoutJobs: [],
+    allowedPermissions: new Set(["contents", "packages", "pull-requests"]),
+  },
+  ".github/workflows/complete-npm-release.yml": {
+    jobs: 1,
+    mutableImageJobs: 1,
+    immutableImageJobs: 0,
+    frozenInstalls: 0,
+    packagesRead: 1,
+    x64Runners: 1,
+    arm64Runners: 0,
+    canaryJobs: 0,
+    pendingProfileLocks: 0,
+    trustedCheckoutJobs: [],
+    allowedPermissions: new Set(["contents", "packages", "actions"]),
+  },
+};

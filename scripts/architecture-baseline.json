@@ -159,8 +159,8 @@
       "forbiddenImportCount": 0
     },
     "scripts/ci-workflow-contracts.mjs": {
-      "countedLines": 74,
-      "physicalLines": 74,
+      "countedLines": 63,
+      "physicalLines": 63,
       "kind": "script",
       "forbiddenImportCount": 0
     },

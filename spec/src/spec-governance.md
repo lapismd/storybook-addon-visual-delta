@@ -115,7 +115,7 @@ On a pull request, the required **Visual Delta Spec First / Validate Visual Delt
 
 **Visual Delta CI** (`.github/workflows/visual-delta-ci.yml`) MUST first run a named Dependency and tooling preflight: frozen installation, the reviewed version-runtime guard, independent dependency intake, CI-image alignment and exact-PR release intent. Package typechecking and unit tests MUST depend on successful preflight, and all browser acceptance jobs MUST depend on both. No failing guard may be replaced with a skipped or successful aggregate. Specification validation retains its required existing check name and scope. These lanes run on pull requests and pushes to `main` or retained compatibility branch `master`; release intent applies to PRs other than the generated version branch.
 
-Dependabot MUST retain supported Storybook 10.x updates while holding Storybook majors for an intentional migration. Playwright runtime/test and Changesets CLI version updates MUST remain held in ordinary Dependabot configuration until their coupled source-owned image/browser or executable-byte qualification is complete. The resolved Changesets CLI MUST remain exactly 3.0.3 until requalification; these holds do not disable Dependabot security alerts or permit a guard bypass.
+Dependabot MUST retain supported Storybook 10.x updates while holding Storybook majors for an intentional migration. Playwright runtime/test and all Changesets-family version updates MUST remain held in ordinary Dependabot configuration until their coupled source-owned image/browser or executable-byte qualification is complete. The resolved Changesets CLI MUST remain exactly 3.0.3 until requalification; these holds do not disable Dependabot security alerts or permit a guard bypass.
 
 The gate reports every protected path when no canonical content page changed. If it cannot obtain or parse a trustworthy change set, it fails closed. Remediation is to update the relevant stable requirement and [verification evidence](./verification.md), not to add a token spec edit or weaken path protection.
 
@@ -465,6 +465,7 @@ audit, signing, publication or baseline approval gates.
 | VD-GOV-019 | Compatible specification-validator development intake MUST preserve public dependencies, peers, exports, package version and release intent; independent offline checks MUST verify exact managed facts and reject changed policy, unrelated catalog/source changes or unsupported updates. Only a forward0.2 patch may change the selected registry coordinate and mechanical closure. |
 | VD-GOV-020 | Completion callbacks MUST use the exact reviewed coordinator source/policy and only existing CI, PR-specification, Pages and version workflow identities. Successful current source evidence MUST be verified before App minting; candidate code/artifacts/caches, inherited secrets and callback self-triggers MUST remain excluded.                                                   |
 | VD-GOV-021 | Specification discovery MUST use the owned system QMD collection when available, retain doctor/search diagnostics and avoid model downloads in CI.                                                                                                                                                                                                                                      |
+| VD-GOV-022 | Compatible existing development dependency updates MAY receive a deterministic empty Changeset from trusted base code. Preparation MUST treat candidate files as bounded immutable data, verify same-repository Dependabot identity and the complete changed-file scope, preserve runtime declarations and first-party resolution, and mint a repository-scoped App credential only when a note is needed. Immediately before writing, live source evidence MUST be revalidated; the sole note commit MUST compare the expected head. Candidate execution, authored-note replacement, controlled tooling, incompatible updates and bypassed CI remain prohibited. |
 
 The first adoption pins the already-resolved Node-only validator0.2.1. It adds
 no runtime release intent or audit authority. Current full audit reports one
@@ -473,3 +474,23 @@ coordinator exception and historical LOW release exception cover no new path
 or source/lock binding. Per-repository activation follows source merge and
 passing acceptance under the operator's standing approval; all security and
 compare-only browser gates remain required.
+
+## Compatible dependency maintenance intent
+
+The trusted-base maintenance-note workflow applies VD-GOV-022 to existing root
+development manifest version changes only. It supports forward same-major stable
+updates and same-minor 0.x patches using existing exact, tilde or caret syntax.
+First-party packages, Playwright and every `@changesets/*` package require their
+source-owned qualification path. Added or removed dependencies, runtime or script
+changes, uncertain registry evidence, changed first-party snapshots and unrelated
+files require manual review.
+
+The readonly preparation step MUST inspect the complete live PR file list and
+Git trees/blobs at the exact base and head. An existing identical generated note
+is a no-op; different or authored notes MUST NOT be replaced. Trusted base code
+and dependencies alone may execute. App minting MUST follow successful data-only
+preparation, request only this repository's contents permission, and precede a
+fresh live validation and an expected-head API commit adding only the note. The
+normal preflight, package, specification, audit and browser checks remain
+required on the resulting App-authored commit. This workflow MUST NOT merge,
+publish, tag, change versions or approve visual baselines.

@@ -77,6 +77,7 @@ export default defineConfig(tableRequirements(), {
         "\\.(?:actual|diff)\\.png$",
       ],
       protected: [
+        "^scripts/dependency-maintenance-(?:note|github|run)\\.mjs$",
         "^src/.+\\.(?:[cm]?[jt]sx?|svelte|css)$",
         "^(?:playwright\\.panel\\.config\\.ts|tsconfig(?:\\.[^.]+)*\\.json|AGENTS\\.md)$",
         "^(?:\\.markdownlint(?:-cli2\\.jsonc|\\.json)|spec/(?:book\\.toml|Makefile))$",
@@ -119,6 +120,8 @@ export default defineConfig(tableRequirements(), {
           "./scripts/capture-example-baselines.spec.mjs",
           "./scripts/check-ci-image.spec.mjs",
           "./scripts/dependency-preflight.spec.mjs",
+          "./scripts/dependency-maintenance-note.spec.mjs",
+          "./scripts/dependency-maintenance-github.spec.mjs",
           "./scripts/ci-checkout-history.spec.mjs",
           "./scripts/check-ci-image-source.spec.mjs",
           "./scripts/ci-image-publication-policy.spec.mjs",

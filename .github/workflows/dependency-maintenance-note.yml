@@ -1,0 +1,78 @@
+name: Prepare compatible dependency intent
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Dependabot PR number for a live compatibility probe
+        required: true
+        type: string
+
+concurrency:
+  group: dependency-maintenance-${{ github.event.pull_request.number || inputs.pull_request }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  packages: read
+
+env:
+  VISUAL_DELTA_CI_IMAGE: ghcr.io/lapismd/storybook-addon-visual-delta-ci:latest
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  prepare:
+    if: github.repository == 'lapismd/storybook-addon-visual-delta' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: ghcr.io/lapismd/storybook-addon-visual-delta-ci:latest
+      env:
+        HOME: /root
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    env:
+      MAINTENANCE_PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request }}
+      MAINTENANCE_BASE: ${{ github.event.pull_request.base.sha || github.sha }}
+      MAINTENANCE_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out immutable trusted base source only
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Install trusted base tooling without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Read immutable candidate data and prepare intent
+        id: preparation
+        run: node scripts/dependency-maintenance-run.mjs prepare
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Mint contents-only credential after compatible preparation
+        if: steps.preparation.outputs.needed == 'true'
+        id: note-app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510
+        with:
+          client-id: ${{ vars.LAPIS_DEPENDENCY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LAPIS_DEPENDENCY_APP_PRIVATE_KEY }}
+          owner: lapismd
+          repositories: storybook-addon-visual-delta
+          permission-contents: write
+
+      - name: Revalidate live evidence and commit only the note at the expected head
+        if: steps.preparation.outputs.needed == 'true'
+        run: node scripts/dependency-maintenance-run.mjs write
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAPIS_NOTE_WRITE_TOKEN: ${{ steps.note-app.outputs.token }}
