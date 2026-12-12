@@ -118,6 +118,7 @@ export default defineConfig(tableRequirements(), {
           "./scripts/check-markdown-lint.spec.mjs",
           "./scripts/capture-example-baselines.spec.mjs",
           "./scripts/check-ci-image.spec.mjs",
+          "./scripts/dependency-preflight.spec.mjs",
           "./scripts/ci-checkout-history.spec.mjs",
           "./scripts/check-ci-image-source.spec.mjs",
           "./scripts/ci-image-publication-policy.spec.mjs",

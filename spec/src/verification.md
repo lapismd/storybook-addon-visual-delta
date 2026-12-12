@@ -1,5 +1,7 @@
 # Visual Delta verification
 
+VD-GOV-012/013 dependency admission regression: `scripts/dependency-preflight.spec.mjs` verifies the ordered CI boundary and controlled-tooling holds; `scripts/check-ci-image.spec.mjs` retains image, browser and workflow contract checks.
+
 The documentation dependency audit repair is recorded in
 [sanitizer and matcher qualification](../records/2026-12-12-docs-audit.md).
 

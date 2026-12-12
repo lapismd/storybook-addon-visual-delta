@@ -69,7 +69,7 @@ test("requires every package-tooling job to use the authenticated image", () => 
   assert.equal(result.ok, false);
   assert.match(
     result.errors.join("\n"),
-    /expected 1 mutable toolchain job container/,
+    /expected 2 mutable toolchain job container/,
   );
   assert.match(result.errors.join("\n"), /every job must use the expected/);
 });
