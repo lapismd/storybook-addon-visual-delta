@@ -3,6 +3,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -233,7 +234,9 @@ for (const [name, mutate] of [
   });
 
 test("real source reader verifies the regular generated note and rejects symlinks/directories", () => {
-  const root = mkdtempSync(join(tmpdir(), "visual-delta-empty-note-"));
+  const root = realpathSync(
+    mkdtempSync(join(tmpdir(), "visual-delta-empty-note-")),
+  );
   const candidate = withNote();
   const put = (path, bytes) => {
     mkdirSync(dirname(join(root, path)), { recursive: true });

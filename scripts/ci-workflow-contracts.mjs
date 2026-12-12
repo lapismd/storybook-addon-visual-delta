@@ -1,4 +1,6 @@
+import { MAINTENANCE_WORKFLOWS } from "./ci-maintenance-workflow-contracts.mjs";
 export const EXPECTED_CONSUMER_WORKFLOWS = {
+  ...MAINTENANCE_WORKFLOWS,
   ".github/workflows/visual-delta-ci.yml": {
     triggerSnippet:
       "on:\n  push:\n    branches:\n      - main\n      - master\n  pull_request:",
@@ -44,19 +46,6 @@ export const EXPECTED_CONSUMER_WORKFLOWS = {
       "id-token",
       "actions",
     ]),
-  },
-  ".github/workflows/complete-npm-release.yml": {
-    jobs: 1,
-    mutableImageJobs: 1,
-    immutableImageJobs: 0,
-    frozenInstalls: 0,
-    packagesRead: 1,
-    x64Runners: 1,
-    arm64Runners: 0,
-    canaryJobs: 0,
-    pendingProfileLocks: 0,
-    trustedCheckoutJobs: [],
-    allowedPermissions: new Set(["contents", "packages", "actions"]),
   },
   ".github/workflows/capture-canonical-panel-baselines.yml": {
     jobs: 1,

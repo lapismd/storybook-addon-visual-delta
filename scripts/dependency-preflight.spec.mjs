@@ -41,7 +41,7 @@ test("controlled tooling updates stay in source qualification and supported Stor
     readFileSync(new URL("../.github/dependabot.yml", import.meta.url), "utf8"),
   );
   const ignores = config.updates[0].ignore;
-  for (const name of ["playwright", "@playwright/test", "@changesets/cli"])
+  for (const name of ["playwright", "@playwright/test", "@changesets/*"])
     assert.ok(
       ignores.some((r) => r["dependency-name"] === name && !r["update-types"]),
       name,
