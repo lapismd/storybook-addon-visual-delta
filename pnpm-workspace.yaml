@@ -4,6 +4,9 @@ packages:
 allowBuilds:
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - "@lapismd/spec-validator"
+
 overrides:
   "@lapismd/spec-validator": "0.2.2"
   markdownlint-cli>js-yaml: ">=5.4.1 <6"
