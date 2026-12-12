@@ -1,5 +1,8 @@
 # Visual Delta verification
 
+The documentation dependency audit repair is recorded in
+[sanitizer and matcher qualification](../records/2026-12-12-docs-audit.md).
+
 The exact SDK release-age exception retains third-party quarantine and ordinary
 package gates. Its real pnpm positive and negative probes are recorded in
 [dependency updater resolution evidence](../records/2026-12-12-sdk-release-age.md).

@@ -11,7 +11,7 @@
   "files": {},
   "workspacePolicy": {
     "schemaVersion": 1,
-    "sha256": "950262c6118fcac4b55b8d4db74849598608e77b059dafa6ec51b940809f8ac2",
+    "sha256": "1d6af6d050630f968ae1b5b3b2db05470f843f355205ff8264b963bf6e9f3319",
     "developmentOverride": {
       "dependency": "@lapismd/spec-validator",
       "series": "0.2",
