@@ -45,3 +45,5 @@
 - [Dependency contract policy](history/2026-12-11-dependency-contract-policy.md)
 
 - [Compatible dependency maintenance notes](history/2026-12-12-dependency-maintenance-note.md)
+
+- [Compatible dependency trigger repair](history/2026-12-13-maintenance-trigger.md)
