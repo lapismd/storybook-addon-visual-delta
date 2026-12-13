@@ -356,7 +356,30 @@ test("workflow executes immutable trusted base only and mints after readonly pre
       "utf8",
     ),
   );
-  assert.ok(workflow.on.pull_request_target);
+  assert.equal(workflow.on.pull_request_target, undefined);
+  assert.deepEqual(workflow.on.workflow_run, {
+    workflows: ["Visual Delta CI"],
+    types: ["completed"],
+  });
+  const gate = workflow.jobs.prepare.if;
+  for (const guard of [
+    "github.ref == 'refs/heads/main'",
+    "github.event_name == 'workflow_run'",
+    "github.event.action == 'completed'",
+    "github.event.workflow_run.event == 'pull_request'",
+    "github.event.workflow_run.name == 'Visual Delta CI'",
+    "github.event.workflow_run.path == '.github/workflows/visual-delta-ci.yml'",
+    "github.event.workflow_run.head_repository.full_name == github.repository",
+    "github.event.workflow_run.pull_requests[0].number",
+    "!github.event.workflow_run.pull_requests[1]",
+    "github.event.workflow_run.pull_requests[0].head.sha == github.event.workflow_run.head_sha",
+  ])
+    assert.ok(gate.includes(guard), `missing trigger boundary: ${guard}`);
+  assert.equal(workflow.jobs.prepare.env.MAINTENANCE_BASE, "${{ github.sha }}");
+  assert.equal(
+    workflow.jobs.prepare.env.MAINTENANCE_HEAD,
+    "${{ github.event.workflow_run.head_sha }}",
+  );
   assert.equal(workflow.on.pull_request, undefined);
   assert.deepEqual(workflow.permissions, {
     contents: "read",
@@ -364,10 +387,7 @@ test("workflow executes immutable trusted base only and mints after readonly pre
     packages: "read",
   });
   const steps = workflow.jobs.prepare.steps;
-  assert.equal(
-    steps[0].with.ref,
-    "${{ github.event.pull_request.base.sha || github.sha }}",
-  );
+  assert.equal(steps[0].with.ref, "${{ github.sha }}");
   assert.equal(steps[0].with["persist-credentials"], false);
   const prepare = steps.findIndex((step) => step.id === "preparation");
   const mint = steps.findIndex((step) => step.id === "note-app");
