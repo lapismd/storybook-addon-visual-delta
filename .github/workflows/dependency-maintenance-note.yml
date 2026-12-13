@@ -1,9 +1,9 @@
 name: Prepare compatible dependency intent
 
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize]
+  workflow_run:
+    workflows: [Visual Delta CI]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pull_request:
@@ -12,7 +12,7 @@ on:
         type: string
 
 concurrency:
-  group: dependency-maintenance-${{ github.event.pull_request.number || inputs.pull_request }}
+  group: dependency-maintenance-${{ github.event.workflow_run.pull_requests[0].number || inputs.pull_request }}
   cancel-in-progress: false
 
 permissions:
@@ -29,7 +29,18 @@ defaults:
 
 jobs:
   prepare:
-    if: github.repository == 'lapismd/storybook-addon-visual-delta' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]')
+    if: >-
+      github.repository == 'lapismd/storybook-addon-visual-delta' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.action == 'completed' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.name == 'Visual Delta CI' &&
+      github.event.workflow_run.path == '.github/workflows/visual-delta-ci.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number &&
+      !github.event.workflow_run.pull_requests[1] &&
+      github.event.workflow_run.pull_requests[0].head.sha == github.event.workflow_run.head_sha))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
@@ -40,14 +51,14 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
     env:
-      MAINTENANCE_PR_NUMBER: ${{ github.event.pull_request.number || inputs.pull_request }}
-      MAINTENANCE_BASE: ${{ github.event.pull_request.base.sha || github.sha }}
-      MAINTENANCE_HEAD: ${{ github.event.pull_request.head.sha }}
+      MAINTENANCE_PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number || inputs.pull_request }}
+      MAINTENANCE_BASE: ${{ github.sha }}
+      MAINTENANCE_HEAD: ${{ github.event.workflow_run.head_sha }}
     steps:
       - name: Check out immutable trusted base source only
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Install trusted base tooling without lifecycle scripts
